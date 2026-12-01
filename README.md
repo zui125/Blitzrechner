@@ -1,11 +1,13 @@
 # Blitzblick-Training (Punktedetektive)
 
-Lernseite für Kinder: Blitzblick-Training zum Erkennen von Zahlenmengen (0–4, 0–6, 0–10)
-mit verschiedenen Bilddarstellungen (Fünfer-/Zehnerfeld, Würfel, Strichliste),
-vier Schwierigkeitsstufen (Anzeigedauer 2,0 s bis 0,8 s) und Sternchen-Belohnung.
+Lernseite für Kinder: Blitzblick-Training zum Erkennen von Zahlenmengen (0–4, 0–6, 0–10, 0–20)
+mit verschiedenen Bilddarstellungen (Fünfer-/Zehnerfeld, Würfel, Strichliste;
+bei 0–20 nur das Zwanzigerfeld),
+vier Schwierigkeitsstufen (Anzeigedauer 2,0 s bis 0,8 s), Sternchen-Belohnung und
+Detektiv-Rängen (Spürnase → Junior-Detektiv → Detektiv → Meisterdetektiv → Blitzblick-Profi).
 
 Reine statische Webseite – eine einzige Datei (`index.html`), keine Abhängigkeiten,
-keine Server-Logik. Die „Sterne gesamt" werden lokal im Browser gespeichert (localStorage).
+keine Server-Logik, keine Speicherung. Beim Neuladen der Seite beginnt alles von vorn.
 
 ## Lokal öffnen
 Einfach `index.html` doppelklicken – fertig.
@@ -46,5 +48,5 @@ git push
 GitHub Pages aktualisiert die Seite automatisch (ca. 1 Minute später).
 
 ## Hinweis Datenschutz
-Es werden keine Daten an einen Server gesendet; die Seite läuft komplett im Browser der Kinder.
+Es werden keine Daten an einen Server gesendet und nichts im Browser gespeichert; die Seite läuft komplett im Browser der Kinder.
 Das Repo ist public – der Link ist also für jeden erreichbar, der ihn kennt („unlisted").

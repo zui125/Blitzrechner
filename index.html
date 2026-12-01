@@ -88,6 +88,7 @@
   }
   .wahl-gruppe.drei { grid-template-columns: repeat(3, 1fr); }
   .wahl-gruppe.vier { grid-template-columns: repeat(2, 1fr); }
+  .wahl-gruppe.vier-spalten { grid-template-columns: repeat(4, 1fr); }
 
   .wahl {
     position: relative;
@@ -177,6 +178,47 @@
     0% { box-shadow: inset 0 4px 14px rgba(0,0,0,0.35), 0 0 0 0 rgba(62,196,109,0.6); }
     100% { box-shadow: inset 0 4px 14px rgba(0,0,0,0.35), 0 0 0 26px rgba(62,196,109,0); }
   }
+
+  /* Zwanzigerfeld: breites Anzeigefeld (2 Reihen zu 10) */
+  /* Zwanzigerfeld nach Vorlage: Raster 2 x 10 Kaestchen, dicke Linie nach 5
+     und zwischen den Reihen; obere Reihe blau, untere Reihe rot */
+  .anzeigefeld.zwanzig {
+    max-width: 640px;
+    aspect-ratio: 3 / 1;
+  }
+  .raster {
+    position: absolute;
+    left: 4%;
+    width: 92%;
+    top: 50%;
+    transform: translateY(-50%);
+    aspect-ratio: 5 / 1;
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    border: 2px solid rgba(255, 255, 255, 0.75);
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .zelle {
+    position: relative;
+    border-right: 1px solid rgba(255, 255, 255, 0.45);
+  }
+  .zelle:nth-child(10n) { border-right: none; }
+  .zelle:nth-child(-n+10) { border-bottom: 4px solid rgba(255, 255, 255, 0.9); }
+  .zelle:nth-child(10n+5) { border-right: 4px solid rgba(255, 255, 255, 0.9); }
+  .punkt {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 80%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    animation: punkt-auf 0.2s ease forwards;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+  }
+  .punkt.blau { background: radial-gradient(circle at 35% 30%, #c3d6f5 0%, #8fadde 55%, #6a8fcc 100%); }
+  .punkt.rot  { background: radial-gradient(circle at 35% 30%, #fbd3cf 0%, #f2a9a3 55%, #e08a83 100%); }
 
   @keyframes punkt-auf {
     to { transform: translate(-50%, -50%) scale(1); }
@@ -270,6 +312,51 @@
     60% { transform: scale(1.5) rotate(12deg); }
     100% { transform: scale(1) rotate(0deg); }
   }
+
+  /* ---------- Detektiv-Rang ---------- */
+  .rang-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, #fff6d6 0%, #ffeaa8 100%);
+    border: 3px solid var(--gelb);
+    border-radius: 18px;
+    padding: 8px 14px;
+    max-width: 420px;
+    margin: 0 auto 12px;
+  }
+  .rang-abzeichen {
+    font-size: 2.2rem;
+    line-height: 1;
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 3px 8px rgba(232, 168, 0, 0.45);
+    flex-shrink: 0;
+  }
+  .rang-abzeichen.aufstieg { animation: stern-pop 0.7s cubic-bezier(0.2, 1.6, 0.4, 1); }
+  .rang-info { flex: 1; min-width: 0; }
+  .rang-name { font-weight: bold; color: #7a5a00; font-size: 1.05rem; }
+  .rang-balken {
+    height: 12px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 5px 0 3px;
+  }
+  .rang-fuellung {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #ffce3d 0%, #ff9f1c 100%);
+    border-radius: 999px;
+    transition: width 0.4s ease;
+  }
+  .rang-text { font-size: 0.8rem; color: #8a6d1a; }
+  .feier .rang-gross { font-size: 4.5rem; line-height: 1; animation: stern-pop 0.7s cubic-bezier(0.2, 1.6, 0.4, 1); }
 
   /* ---------- Feier-Animation bei vollen 10 Sternen ---------- */
   .feier {
@@ -426,10 +513,11 @@
 
       <div class="feld">
         <span class="feld-label">Zahlenmenge</span>
-        <div class="wahl-gruppe drei">
+        <div class="wahl-gruppe vier-spalten">
           <label class="wahl"><input type="radio" name="menge" value="4"><span>0&ndash;4</span></label>
           <label class="wahl"><input type="radio" name="menge" value="6" checked><span>0&ndash;6</span></label>
           <label class="wahl"><input type="radio" name="menge" value="10"><span>0&ndash;10</span></label>
+          <label class="wahl"><input type="radio" name="menge" value="20"><span>0&ndash;20</span></label>
         </div>
       </div>
 
@@ -482,6 +570,8 @@
             erscheinen zwei W&uuml;rfel (5 + Rest).</li>
           <li><strong>Strichliste:</strong> die Striche z&auml;hlen &ndash; immer
             5 Striche werden zu einem B&uuml;ndel durchgestrichen.</li>
+          <li><strong>0&ndash;20:</strong> hier gibt es nur das Zwanzigerfeld &ndash;
+            zuerst wird die obere Reihe (10, blau) gef&uuml;llt, dann die untere (rot).</li>
         </ul>
         <strong>Ton?</strong> Falls nichts zu h&ouml;ren ist: Am iPhone den
         seitlichen Stumm-Schalter auf „nicht stumm" stellen und die
@@ -492,6 +582,15 @@
     <!-- ===== Spalte rechts: Spiel ===== -->
     <section class="karte">
       <div class="spiel-text" id="spiel-text">Bereit f&uuml;r Runde 1?</div>
+
+      <div class="rang-box" id="rang-box">
+        <div class="rang-abzeichen" id="rang-abzeichen"></div>
+        <div class="rang-info">
+          <div class="rang-name" id="rang-name"></div>
+          <div class="rang-balken"><div class="rang-fuellung" id="rang-fuellung"></div></div>
+          <div class="rang-text" id="rang-text"></div>
+        </div>
+      </div>
 
       <div class="stern-leiste" id="stern-leiste"></div>
 
@@ -535,7 +634,7 @@
   var ANZEIGEDAUERN = [2.0, 1.4, 1.0, 0.8];
 
   // Versionsnummer – bei jeder veröffentlichten Änderung hochzählen (z. B. 1.0.1)
-  var VERSION = '1.0.0';
+  var VERSION = '1.2.0';
 
   // Geordnete Wuerfel-Augen: Positionen in Prozent (x, y) innerhalb des Wuerfels.
   var MUSTER = {
@@ -569,11 +668,52 @@
   var timer = null;
   var sterne = 0;          // volle Sterne in der aktuellen Leiste (max 10)
   var serie = 0;           // richtige Antworten in Folge
-  var sterneGesamt = 0;    // dauerhaft gespeicherte Sterne
-  try {
-    sterneGesamt = parseInt(window.localStorage.getItem('blitzblick-sterne') || '0', 10) || 0;
-  } catch (e) { sterneGesamt = 0; }
+  var sterneGesamt = 0;    // Sterne seit dem Laden der Seite (wird nicht gespeichert)
   sternEl.textContent = sterneGesamt;
+
+  // ---------- Detektiv-Raenge ----------
+  // Ab wie vielen Sternen (gesamt) welcher Rang gilt. Nichts wird gespeichert:
+  // Neu laden oder "Neu beginnen" startet wieder bei Spuernase.
+  var RAENGE = [
+    { ab: 0,  name: 'Sp\u00fcrnase',          abzeichen: '\uD83D\uDC3E' }, // Pfoten
+    { ab: 5,  name: 'Junior-Detektiv',    abzeichen: '\uD83D\uDD0D' }, // Lupe
+    { ab: 15, name: 'Detektiv',           abzeichen: '\uD83D\uDD75\uFE0F' }, // Detektiv
+    { ab: 30, name: 'Meisterdetektiv',    abzeichen: '\uD83C\uDFC5' }, // Medaille
+    { ab: 50, name: 'Blitzblick-Profi',   abzeichen: '\u26A1' }         // Blitz
+  ];
+  var rangAbzeichenEl = document.getElementById('rang-abzeichen');
+  var rangNameEl = document.getElementById('rang-name');
+  var rangFuellungEl = document.getElementById('rang-fuellung');
+  var rangTextEl = document.getElementById('rang-text');
+
+  function rangIndex(anzahlSterne) {
+    var idx = 0;
+    RAENGE.forEach(function (r, i) { if (anzahlSterne >= r.ab) idx = i; });
+    return idx;
+  }
+
+  function rangAnzeigen(aufstieg) {
+    var idx = rangIndex(sterneGesamt);
+    var rang = RAENGE[idx];
+    var naechster = RAENGE[idx + 1];
+    rangAbzeichenEl.textContent = rang.abzeichen;
+    rangNameEl.textContent = rang.name;
+    if (naechster) {
+      var fehlt = naechster.ab - sterneGesamt;
+      var anteil = (sterneGesamt - rang.ab) / (naechster.ab - rang.ab);
+      rangFuellungEl.style.width = Math.round(anteil * 100) + '%';
+      rangTextEl.textContent = 'Noch ' + fehlt + (fehlt === 1 ? ' Stern' : ' Sterne') +
+        ' bis ' + naechster.name;
+    } else {
+      rangFuellungEl.style.width = '100%';
+      rangTextEl.textContent = 'H\u00f6chster Rang erreicht \u2013 super!';
+    }
+    if (aufstieg) {
+      rangAbzeichenEl.classList.remove('aufstieg');
+      void rangAbzeichenEl.offsetWidth;
+      rangAbzeichenEl.classList.add('aufstieg');
+    }
+  }
 
   // ---------- Audiofeedback (WebAudio, keine Dateien noetig) ----------
   // iOS/Safari: AudioContext erst nach Benutzeraktion starten und das
@@ -653,7 +793,7 @@
 
   // ---------- Spielablauf ----------
   function alleBilderWeg() {
-    feld.querySelectorAll('.kreis, .wuerfel, .strich, .feier, .konfetti').forEach(function (el) { el.remove(); });
+    feld.querySelectorAll('.kreis, .raster, .wuerfel, .strich, .feier, .konfetti').forEach(function (el) { el.remove(); });
   }
 
   // ---------- Sternchen-Leiste ----------
@@ -673,11 +813,18 @@
   }
 
   // Feier-Overlay mit grossem Stern und Konfetti im Anzeigefeld
-  function feiern() {
+  // neuerRang: Rang-Objekt bei Aufstieg (sonst null)
+  function feiern(neuerRang, leisteVoll) {
     var overlay = document.createElement('div');
     overlay.className = 'feier';
-    overlay.innerHTML = '<div class="gross-stern"><svg viewBox="0 0 100 100"><path d="' + STERN_PFAD + '"/></svg></div>' +
-      '<div class="feier-text">Super! Alle 10 Sterne gesammelt!</div>';
+    if (neuerRang) {
+      overlay.innerHTML = '<div class="rang-gross">' + neuerRang.abzeichen + '</div>' +
+        '<div class="feier-text">Aufgestiegen!<br>Du bist jetzt ' + neuerRang.name + '!' +
+        (leisteVoll ? '<br>Und alle 10 Sterne gesammelt!' : '') + '</div>';
+    } else {
+      overlay.innerHTML = '<div class="gross-stern"><svg viewBox="0 0 100 100"><path d="' + STERN_PFAD + '"/></svg></div>' +
+        '<div class="feier-text">Super! Alle 10 Sterne gesammelt!</div>';
+    }
     feld.appendChild(overlay);
     var farben = ['#ffce3d', '#3ec46d', '#e8544f', '#4a90f7', '#ff9de2'];
     for (var i = 0; i < 26; i++) {
@@ -691,20 +838,22 @@
     jingle();
   }
 
-  // Gibt true zurueck, wenn die Leiste voll war (Feier laeuft)
+  // Gibt true zurueck, wenn gefeiert wird (Leiste voll oder Rang-Aufstieg)
   function sternErbracht() {
+    var alterRang = rangIndex(sterneGesamt);
     sterne++;
     sterneGesamt++;
     sternEl.textContent = sterneGesamt;
-    try { window.localStorage.setItem('blitzblick-sterne', String(sterneGesamt)); } catch (e) { /* optional */ }
-    if (sterne >= 10) {
-      sternLeisteAufbauen();
-      feiern();
-      sterne = 0;
-      sternLeisteAufbauen();
+    var neuerRangIdx = rangIndex(sterneGesamt);
+    var aufstieg = neuerRangIdx > alterRang;
+    var leisteVoll = sterne >= 10;
+    if (leisteVoll) sterne = 0;
+    sternLeisteAufbauen();
+    rangAnzeigen(aufstieg);
+    if (aufstieg || leisteVoll) {
+      feiern(aufstieg ? RAENGE[neuerRangIdx] : null, leisteVoll);
       return true;
     }
-    sternLeisteAufbauen();
     return false;
   }
 
@@ -728,6 +877,11 @@
     });
   }
 
+  // Anzeigefeld breit machen, wenn bis 20 gespielt wird (Zwanzigerfeld)
+  function feldFormAnpassen() {
+    feld.classList.toggle('zwanzig', mengeMax() > 10);
+  }
+
   // Fuenferfeld (eine Reihe, bis 4) oder Zehnerfeld (zwei Reihen zu fuenf)
   function feldPositionen(max) {
     var xs = [12, 31, 50, 69, 88];
@@ -742,13 +896,33 @@
   function feldZeigen(anzahl) {
     alleBilderWeg();
     fragezeichen.classList.add('versteckt');
-    feldPositionen(mengeMax()).forEach(function (pos, i) {
+    var max = mengeMax();
+    feldFormAnpassen();
+    if (max > 10) { zwanzigerfeldZeigen(anzahl); return; }
+    feldPositionen(max).forEach(function (pos, i) {
       var kreis = document.createElement('div');
       kreis.className = 'kreis' + (i < anzahl ? ' gefuellt' : '');
       kreis.style.left = pos[0] + '%';
       kreis.style.top = pos[1] + '%';
       feld.appendChild(kreis);
     });
+  }
+
+  // Zwanzigerfeld: obere Reihe zuerst (blau), danach untere Reihe (rot)
+  function zwanzigerfeldZeigen(anzahl) {
+    var raster = document.createElement('div');
+    raster.className = 'raster';
+    for (var i = 0; i < 20; i++) {
+      var zelle = document.createElement('div');
+      zelle.className = 'zelle';
+      if (i < anzahl) {
+        var punkt = document.createElement('div');
+        punkt.className = 'punkt ' + (i < 10 ? 'blau' : 'rot');
+        zelle.appendChild(punkt);
+      }
+      raster.appendChild(zelle);
+    }
+    feld.appendChild(raster);
   }
 
   // Strichliste: Fuenfer-Buendel (vier senkrecht + ein schraeger Durchstreich-Strich)
@@ -784,7 +958,9 @@
   }
 
   // Pro Runde zufaellig zwischen Feld-Bild, Wuerfel und Strichliste wechseln.
+  // Bei 0-20 wird nur mit dem Zwanzigerfeld gearbeitet.
   function darstellungWaehlen() {
+    if (mengeMax() > 10) return 'feld';
     var wahl = Math.floor(Math.random() * 3);
     return wahl === 0 ? 'feld' : wahl === 1 ? 'wuerfel' : 'striche';
   }
@@ -813,6 +989,7 @@
     var max = mengeMax();
     aktuelleZahl = Math.floor(Math.random() * (max + 1));
     aktuelleDarstellung = darstellungWaehlen();
+    feldFormAnpassen();
 
     antwortenBox.classList.add('versteckt');
     antwortenBox.innerHTML = '';
@@ -879,6 +1056,9 @@
   }
 
   weiterBtn.addEventListener('click', rundeStarten);
+  document.querySelectorAll('input[name="menge"]').forEach(function (el) {
+    el.addEventListener('change', feldFormAnpassen);
+  });
   startBtn.addEventListener('click', function () {
     audioFreischalten(); // erster Tap schaltet Audio auf iOS frei
     startReihe.style.display = 'none';
@@ -897,13 +1077,18 @@
     richtig = 0;
     sterne = 0;
     serie = 0;
+    sterneGesamt = 0;
+    sternEl.textContent = '0';
     sternLeisteAufbauen();
+    rangAnzeigen(false);
     rundenEl.textContent = '0';
     richtigEl.textContent = '0';
-    spielText.textContent = 'Bereit f&uuml;r Runde 1?';
+    spielText.textContent = 'Bereit f\u00fcr Runde 1?';
   });
 
   sternLeisteAufbauen();
+  rangAnzeigen(false);
+  feldFormAnpassen();
   document.getElementById('version').textContent = VERSION;
 })();
 </script>
